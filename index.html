@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>수출마진 계산기 — 국내 이커머스 · 해외 수출 마진 시뮬레이터</title>
+<meta name="description" content="국내 이커머스와 해외 수출(아마존·큐텐·쇼피)의 수수료·광고비·물류비·관세를 반영한 순마진과 BEP ROAS를 계산하는 무료 마진 계산기.">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta name="author" content="ExportDeck">
+<meta name="keywords" content="수출마진 계산기, 마진 계산기, BEP ROAS, 해외 수출 마진, 아마존 수수료, 큐텐, 쇼피, FOB, DDP, 관세 계산, 이커머스 마진, 무료 계산기">
+
+<!-- GitHub Pages 주소: https://dan7im.github.io/exportdeck-margin-calculator/ -->
+<link rel="canonical" href="https://dan7im.github.io/exportdeck-margin-calculator/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ExportDeck">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="수출마진 계산기 — 국내 이커머스 · 해외 수출 마진 시뮬레이터">
+<meta property="og:description" content="수수료·광고비·물류비·관세까지 넣어 건당 순마진과 BEP ROAS를 바로 계산하는 무료 수출마진 계산기. 국내 이커머스·해외 수출(FOB/DDP) 두 가지 모드, 입력값은 브라우저 안에서만 계산됩니다.">
+<meta property="og:url" content="https://dan7im.github.io/exportdeck-margin-calculator/">
+<meta property="og:image" content="https://dan7im.github.io/exportdeck-margin-calculator/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ExportDeck — Export &amp; Cross-Border Seller Toolkit">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="수출마진 계산기 — 국내 이커머스 · 해외 수출 마진 시뮬레이터">
+<meta name="twitter:description" content="수수료·광고비·물류비·관세까지 넣어 건당 순마진과 BEP ROAS를 바로 계산하는 무료 수출마진 계산기. 국내 이커머스·해외 수출(FOB/DDP) 두 가지 모드, 입력값은 브라우저 안에서만 계산됩니다.">
+<meta name="twitter:image" content="https://dan7im.github.io/exportdeck-margin-calculator/og-cover.png">
+<meta name="twitter:image:alt" content="ExportDeck — Export &amp; Cross-Border Seller Toolkit">
+
+<!-- Icons -->
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "수출마진 계산기",
+  "alternateName": "ExportDeck Margin Calculator",
+  "url": "https://dan7im.github.io/exportdeck-margin-calculator/",
+  "description": "수수료·광고비·물류비·관세까지 넣어 건당 순마진과 BEP ROAS를 바로 계산하는 무료 수출마진 계산기. 국내 이커머스·해외 수출(FOB/DDP) 두 가지 모드, 입력값은 브라우저 안에서만 계산됩니다.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "JavaScript required. Runs offline from a single HTML file; no data leaves the browser.",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "ExportDeck" },
+  "image": "https://dan7im.github.io/exportdeck-margin-calculator/og-cover.png"
+}
+</script>
+
+<style>
+:root{
+  --ground:#F6F7F9; --card:#FFFFFF; --fill:#F1F3F6; --fill-2:#E9ECF1;
+  --text:#111214; --quiet:#5B6472; --faint:#9AA0A8;
+  --key:#0F766E; --key-2:#0B4F4A; --on-key:#FFFFFF;
+  --line:#E3E7EC;
+  --red:#C9372C; --amber:#B45309; --green:#137A55;
+  --shadow:0 10px 30px rgba(15,23,42,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114; --card:#1B1D22; --fill:rgba(255,255,255,.07); --fill-2:rgba(255,255,255,.12);
+    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
+    --key:#2DD4BF; --key-2:#5EEAD4; --on-key:#0B1F1C;
+    --line:rgba(255,255,255,.10);
+    --red:#F87171; --amber:#FBBF24; --green:#34D399;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{
+  background:var(--ground); color:var(--text);
+  font-family:"Pretendard","Pretendard Variable",system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent; line-height:1.5;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 16px calc(36px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+
+/* header */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:2px 2px 0}
+.brand{display:flex;flex-direction:column;gap:4px;min-width:0}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--key)}
+h1{margin:0;font-size:26px;line-height:1.18;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.sub{margin:0;font-size:13.5px;color:var(--quiet)}
+.top-note{font-size:12px;color:var(--faint);text-align:right;line-height:1.45}
+
+/* tabs */
+.tabs{display:flex;gap:6px;background:var(--fill);padding:5px;border-radius:16px;width:fit-content;max-width:100%}
+.tab{appearance:none;border:0;background:transparent;color:var(--quiet);font:inherit;font-size:14.5px;font-weight:700;
+  padding:10px 18px;border-radius:12px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;
+  transition:transform .12s ease-out,background .15s ease-out,color .15s ease-out;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{background:var(--card);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.tab:active{transform:scale(.97)}
+
+/* layout */
+.panel{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel.active{display:grid}
+@media (max-width: 900px){ .panel{grid-template-columns:minmax(0,1fr)} }
+
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.card h2{margin:0 0 2px;font-size:16.5px;letter-spacing:-.01em}
+.card .hint{margin:0 0 12px;font-size:12.5px;color:var(--quiet)}
+.group{margin-top:14px}
+.group-title{font-size:12.5px;font-weight:800;color:var(--quiet);letter-spacing:.02em;margin:0 0 8px}
+
+.field{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:10px;align-items:center;padding:5px 0}
+.field + .field{margin-top:0}
+.field label{font-size:13.5px;color:var(--text);font-weight:600;min-width:0;display:flex;flex-direction:column;gap:1px}
+.field label small{font-weight:500;font-size:11.5px;color:var(--faint)}
+.ctl{position:relative;display:flex;align-items:center;gap:6px}
+.ctl input, .ctl select{
+  appearance:none;-webkit-appearance:none;width:100%;min-height:44px;border:0;border-radius:12px;
+  background:var(--fill);color:var(--text);font:inherit;font-size:14.5px;font-weight:700;text-align:right;
+  padding:10px 12px;outline:none;font-variant-numeric:tabular-nums;
+  transition:box-shadow .12s ease-out,background .15s ease-out
+}
+.ctl select{text-align:left;cursor:pointer;padding-right:32px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--quiet) 50%),linear-gradient(135deg,var(--quiet) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.ctl input:focus, .ctl select:focus{box-shadow:0 0 0 2px var(--key)}
+.ctl input::-webkit-outer-spin-button,.ctl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit{position:absolute;right:12px;font-size:11.5px;color:var(--faint);pointer-events:none;font-weight:600}
+.ctl.has-unit input{padding-right:36px}
+.seg{display:flex;gap:4px;background:var(--fill);padding:4px;border-radius:12px;width:100%}
+.seg button{appearance:none;border:0;background:transparent;color:var(--quiet);font:inherit;font-size:13px;font-weight:700;flex:1;
+  min-height:44px;border-radius:9px;cursor:pointer;transition:background .15s ease-out,color .15s ease-out,transform .12s ease-out}
+.seg button[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
+.seg button:active{transform:scale(.97)}
+
+/* results */
+.result-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.big{margin:6px 0 2px;font-size:38px;font-weight:800;line-height:1.08;letter-spacing:-.025em}
+.big .u{font-size:22px;font-weight:700;color:var(--quiet);margin-left:3px}
+.big .sign{font-size:22px;margin-right:2px}
+.big.neg{color:var(--red)}
+.big.pos{color:var(--green)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--fill);color:var(--quiet)}
+.badge.ok{background:rgba(19,122,85,.12);color:var(--green)}
+.badge.warn{background:rgba(180,83,9,.14);color:var(--amber)}
+.badge.bad{background:rgba(201,55,44,.12);color:var(--red)}
+
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+@media (max-width: 480px){ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.kpi{background:var(--fill);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi .k{font-size:11.5px;color:var(--quiet);font-weight:600;display:block;overflow-wrap:anywhere}
+.kpi .v{font-size:16.5px;font-weight:800;margin-top:3px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.kpi .v small{font-size:11.5px;color:var(--quiet);font-weight:600}
+
+.bar-wrap{margin-top:16px}
+.bar-title{font-size:12.5px;font-weight:800;color:var(--quiet);display:flex;justify-content:space-between;margin-bottom:6px}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--fill)}
+.bar span{display:block;height:100%;min-width:0;transition:width .2s ease-out}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:11.5px;color:var(--quiet)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+.rows{margin-top:14px;display:flex;flex-direction:column;gap:2px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;font-size:13.5px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .l{color:var(--quiet)}
+.row .r{font-weight:700;white-space:nowrap}
+.row.strong .l{color:var(--text);font-weight:700}
+.row.strong .r{font-weight:800}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{appearance:none;border:0;font:inherit;font-weight:800;font-size:13.5px;min-height:44px;padding:10px 16px;border-radius:12px;
+  cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .12s ease-out,opacity .15s ease-out}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--key);color:var(--on-key)}
+.btn.ghost{background:var(--fill);color:var(--text)}
+.btn:hover{opacity:.92}
+
+.note{margin-top:12px;font-size:11.8px;color:var(--faint);line-height:1.5}
+.assump{background:var(--fill);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--quiet);margin-top:12px;line-height:1.55}
+.assump b{color:var(--text)}
+
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;
+  background:#111214;color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:999px;pointer-events:none;
+  transition:opacity .18s ease-out,transform .18s ease-out;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-color-scheme: dark){ .toast{background:#F4F5F7;color:#111214} }
+
+footer.foot{font-size:11.5px;color:var(--faint);padding:4px 2px 0;line-height:1.6}
+footer.foot b{color:var(--quiet)}
+
+/* ---------- ExportDeck footer (GitHub Pages package) ---------- */
+footer.foot.ed-foot{margin-top:4px;padding:16px 18px 15px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;font-size:12px;color:var(--faint)}
+footer.foot.ed-foot .ed-foot-head{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+footer.foot.ed-foot .ed-foot-brand{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--quiet);line-height:1.35}
+footer.foot.ed-foot .ed-foot-brand b{color:var(--text);font-size:14.5px;letter-spacing:-.01em}
+footer.foot.ed-foot .ed-dot{color:var(--faint)}
+footer.foot.ed-foot .ed-mark{width:30px;height:30px;border-radius:8px;display:block;flex:0 0 auto}
+footer.foot.ed-foot .ed-links{display:flex;flex-wrap:wrap;gap:8px}
+footer.foot.ed-foot .ed-link{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 13px;border-radius:11px;background:var(--fill);color:var(--quiet);font-size:12.5px;font-weight:700;text-decoration:none;line-height:1.2;transition:transform .12s ease-out,opacity .15s ease-out}
+footer.foot.ed-foot .ed-link[data-status="live"]{color:var(--text);cursor:pointer}
+footer.foot.ed-foot .ed-link.ed-primary[data-status="live"]{background:var(--key);color:var(--on-key)}
+footer.foot.ed-foot .ed-link[data-status="live"]:active{transform:scale(.97)}
+footer.foot.ed-foot .ed-link[data-status="draft-pending"]{cursor:default;opacity:.78}
+footer.foot.ed-foot .ed-pill{font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:var(--fill-2);color:var(--quiet)}
+footer.foot.ed-foot .ed-notice{margin:0;font-size:12.5px;font-weight:700;color:var(--quiet);line-height:1.55}
+footer.foot.ed-foot .ed-fine{margin:0;font-size:11.5px;color:var(--faint);line-height:1.6}
+footer.foot.ed-foot .ed-fine b{color:var(--quiet)}
+@media (max-width:560px){ footer.foot.ed-foot .ed-foot-head{align-items:flex-start;flex-direction:column} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <noscript><p style="margin:0;padding:12px 14px;border-radius:12px;background:#FFF4E5;color:#7A4B00;font-size:13px;font-weight:700">이 계산기는 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 켜고 새로고침해 주세요.</p></noscript>
+  <header class="top">
+    <div class="brand">
+      <span class="kicker">EXPORT SELLER TOOL · MVP</span>
+      <h1>수출마진 계산기</h1>
+      <p class="sub">국내 이커머스 · 해외 수출(아마존·큐텐·쇼피)의 수수료·광고비·물류비·관세까지 반영한 순마진과 BEP ROAS</p>
+    </div>
+    <div class="top-note">모든 값은 예시(Sample)입니다<br>입력값은 이 브라우저 안에서만 계산됩니다</div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="계산 모드">
+    <button class="tab" id="tab-dom" role="tab" aria-selected="true" aria-controls="panel-dom" type="button">🇰🇷 국내 이커머스</button>
+    <button class="tab" id="tab-int" role="tab" aria-selected="false" aria-controls="panel-int" type="button">🌏 해외 수출</button>
+  </div>
+
+  <!-- ===================== DOMESTIC ===================== -->
+  <section class="panel active" id="panel-dom" role="tabpanel" aria-labelledby="tab-dom">
+    <div class="card">
+      <h2>입력값</h2>
+      <p class="hint">노란 강조 없이 맞춘 입력칸입니다. 값을 바꾸면 오른쪽 결과가 바로 계산됩니다.</p>
+
+      <div class="group">
+        <p class="group-title">판매·원가</p>
+        <div class="field"><label for="d-price">판매가 (소비자가, VAT 포함)</label>
+          <div class="ctl has-unit"><input id="d-price" type="number" inputmode="decimal" step="100" value="19900"><span class="unit">원</span></div></div>
+        <div class="field"><label for="d-vat">부가세율</label>
+          <div class="ctl has-unit"><input id="d-vat" type="number" inputmode="decimal" step="1" value="10"><span class="unit">%</span></div></div>
+        <div class="field"><label for="d-cost">제품 원가 (매입·제조)</label>
+          <div class="ctl has-unit"><input id="d-cost" type="number" inputmode="decimal" step="100" value="6200"><span class="unit">원</span></div></div>
+        <div class="field"><label for="d-pack">포장·부자재비</label>
+          <div class="ctl has-unit"><input id="d-pack" type="number" inputmode="decimal" step="10" value="450"><span class="unit">원</span></div></div>
+        <div class="field"><label for="d-ship">배송비 (셀러 부담)</label>
+          <div class="ctl has-unit"><input id="d-ship" type="number" inputmode="decimal" step="100" value="3000"><span class="unit">원</span></div></div>
+      </div>
+
+      <div class="group">
+        <p class="group-title">수수료·광고·반품</p>
+        <div class="field"><label for="d-fee">플랫폼 수수료율</label>
+          <div class="ctl has-unit"><input id="d-fee" type="number" inputmode="decimal" step="0.1" value="10.8"><span class="unit">%</span></div></div>
+        <div class="field"><label for="d-pg">결제·정산 수수료율</label>
+          <div class="ctl has-unit"><input id="d-pg" type="number" inputmode="decimal" step="0.1" value="0"><span class="unit">%</span></div></div>
+        <div class="field"><label for="d-ad">광고비 (건당)</label>
+          <div class="ctl has-unit"><input id="d-ad" type="number" inputmode="decimal" step="100" value="2500"><span class="unit">원</span></div></div>
+        <div class="field"><label for="d-ret">반품·불량률</label>
+          <div class="ctl has-unit"><input id="d-ret" type="number" inputmode="decimal" step="0.1" value="3"><span class="unit">%</span></div></div>
+        <div class="field"><label for="d-retloss">반품 1건당 손실</label>
+          <div class="ctl has-unit"><input id="d-retloss" type="number" inputmode="decimal" step="100" value="2500"><span class="unit">원</span></div></div>
+        <div class="field"><label for="d-target">목표 순마진율</label>
+          <div class="ctl has-unit"><input id="d-target" type="number" inputmode="decimal" step="1" value="15"><span class="unit">%</span></div></div>
+      </div>
+
+      <div class="assump">
+        <b>계산 기준</b> · 판매가(VAT 제외) = 판매가 ÷ (1 + 부가세율) · 수수료 = 판매가 × 수수료율 ·
+        반품 손실 = 반품률 × 반품 1건당 손실 · BEP ROAS = 판매가(VAT 제외) ÷ 광고 전 공헌이익
+      </div>
+    </div>
+
+    <div class="card" id="dom-result">
+      <div class="result-head">
+        <h2>계산 결과</h2>
+        <span class="badge" id="d-badge">—</span>
+      </div>
+      <div class="big" id="d-net">0<span class="u">원</span></div>
+      <div class="sub" id="d-net-sub">건당 순이익 · 순마진율 0%</div>
+
+      <div class="kpis">
+        <div class="kpi"><span class="k">순마진율</span><div class="v" id="d-margin">0%</div></div>
+        <div class="kpi"><span class="k">BEP ROAS</span><div class="v" id="d-beproas">0.00<small>배</small></div></div>
+        <div class="kpi"><span class="k">현재 ROAS</span><div class="v" id="d-roas">0.00<small>배</small></div></div>
+        <div class="kpi"><span class="k">BEP 판매가</span><div class="v" id="d-bepprice">0<small>원</small></div></div>
+        <div class="kpi"><span class="k">목표마진 권장 판매가</span><div class="v" id="d-targetprice">0<small>원</small></div></div>
+        <div class="kpi"><span class="k">광고 전 공헌이익</span><div class="v" id="d-cm">0<small>원</small></div></div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar-title"><span>판매가(VAT 제외) 구성</span><span id="d-bar-top">—</span></div>
+        <div class="bar" id="d-bar" aria-hidden="true"></div>
+        <div class="legend" id="d-legend"></div>
+      </div>
+
+      <div class="rows" id="d-rows"></div>
+
+      <div class="actions">
+        <button class="btn primary" type="button" id="d-copy">요약 복사</button>
+        <button class="btn ghost" type="button" id="d-csv">CSV 다운로드</button>
+        <button class="btn ghost" type="button" id="d-reset">예시값 초기화</button>
+      </div>
+      <p class="note">실제 수수료율·배송비·반품률은 판매 채널과 시점에 따라 다릅니다. 중요한 결정 전에는 실제 정산 내역으로 꼭 검산하세요.</p>
+    </div>
+  </section>
+
+  <!-- ===================== INTERNATIONAL ===================== -->
+  <section class="panel" id="panel-int" role="tabpanel" aria-labelledby="tab-int">
+    <div class="card">
+      <h2>입력값</h2>
+      <p class="hint">달러 판매가를 원화 원가와 비교합니다. 무역조건(FOB / DDP)에 따라 관세·국제배송비 부담이 달라집니다.</p>
+
+      <div class="group">
+        <p class="group-title">무역 조건</p>
+        <div class="seg" role="group" aria-label="무역 조건">
+          <button type="button" id="i-fob" aria-pressed="true">FOB · 바이어가 운임·관세 부담</button>
+          <button type="button" id="i-ddp" aria-pressed="false">DDP · 셀러가 운임·관세 부담</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group-title">판매·환율·원가</p>
+        <div class="field"><label for="i-price">판매가 (USD)</label>
+          <div class="ctl has-unit"><input id="i-price" type="number" inputmode="decimal" step="0.01" value="24.99"><span class="unit">$</span></div></div>
+        <div class="field"><label for="i-fx">환율 (원/USD)</label>
+          <div class="ctl has-unit"><input id="i-fx" type="number" inputmode="decimal" step="1" value="1380"><span class="unit">원</span></div></div>
+        <div class="field"><label for="i-cost">제품 원가</label>
+          <div class="ctl has-unit"><input id="i-cost" type="number" inputmode="decimal" step="100" value="6200"><span class="unit">원</span></div></div>
+        <div class="field"><label for="i-intl">국제 배송비 (건당)</label>
+          <div class="ctl has-unit"><input id="i-intl" type="number" inputmode="decimal" step="100" value="3800"><span class="unit">원</span></div></div>
+        <div class="field"><label for="i-fba">풀필먼트(FBA) 비용 (건당)</label>
+          <div class="ctl has-unit"><input id="i-fba" type="number" inputmode="decimal" step="0.01" value="4.20"><span class="unit">$</span></div></div>
+      </div>
+
+      <div class="group">
+        <p class="group-title">수수료·세금·반품</p>
+        <div class="field"><label for="i-fee">해외 플랫폼 수수료율</label>
+          <div class="ctl has-unit"><input id="i-fee" type="number" inputmode="decimal" step="0.1" value="15"><span class="unit">%</span></div></div>
+        <div class="field"><label for="i-ads">광고비율 (매출 대비)</label>
+          <div class="ctl has-unit"><input id="i-ads" type="number" inputmode="decimal" step="0.1" value="10"><span class="unit">%</span></div></div>
+        <div class="field"><label for="i-duty">관세율 (DDP 가정)</label>
+          <div class="ctl has-unit"><input id="i-duty" type="number" inputmode="decimal" step="0.1" value="8"><span class="unit">%</span></div></div>
+        <div class="field"><label for="i-vat">수입 부가세율</label>
+          <div class="ctl has-unit"><input id="i-vat" type="number" inputmode="decimal" step="0.1" value="10"><span class="unit">%</span></div></div>
+        <div class="field"><label for="i-vatr">수입 부가세 원가 반영률 <small>환급·상계 가능 국가는 0%</small></label>
+          <div class="ctl has-unit"><input id="i-vatr" type="number" inputmode="decimal" step="1" value="0"><span class="unit">%</span></div></div>
+        <div class="field"><label for="i-ret">반품률</label>
+          <div class="ctl has-unit"><input id="i-ret" type="number" inputmode="decimal" step="0.1" value="5"><span class="unit">%</span></div></div>
+        <div class="field"><label for="i-retfee">반품 처리비 (건당)</label>
+          <div class="ctl has-unit"><input id="i-retfee" type="number" inputmode="decimal" step="0.1" value="3.50"><span class="unit">$</span></div></div>
+        <div class="field"><label for="i-target">목표 순마진율</label>
+          <div class="ctl has-unit"><input id="i-target" type="number" inputmode="decimal" step="1" value="15"><span class="unit">%</span></div></div>
+      </div>
+
+      <div class="assump" id="i-assump">
+        <b>계산 기준</b> · 매출(원) = 판매가(USD) × 환율 · 관세 = (원가 + 국제배송비) × 관세율 ·
+        반품 손실 = 반품률 × (반품 처리비 × 환율 + 국제배송비) · BEP 판매가(USD) = 고정비 ÷ (환율 × (1 − 수수료율 − 광고비율))
+      </div>
+    </div>
+
+    <div class="card" id="int-result">
+      <div class="result-head">
+        <h2>계산 결과</h2>
+        <span class="badge" id="i-badge">—</span>
+      </div>
+      <div class="big" id="i-net">0<span class="u">원</span></div>
+      <div class="sub" id="i-net-sub">건당 순이익 · 순마진율 0%</div>
+
+      <div class="kpis">
+        <div class="kpi"><span class="k">순마진율</span><div class="v" id="i-margin">0%</div></div>
+        <div class="kpi"><span class="k">건당 순이익 (USD)</span><div class="v" id="i-netusd">$0.00</div></div>
+        <div class="kpi"><span class="k">BEP 판매가 (USD)</span><div class="v" id="i-bepusd">$0.00</div></div>
+        <div class="kpi"><span class="k">목표마진 판매가 (USD)</span><div class="v" id="i-targetusd">$0.00</div></div>
+        <div class="kpi"><span class="k">총비용</span><div class="v" id="i-cost-total">0<small>원</small></div></div>
+        <div class="kpi"><span class="k">바이어 부담분 (참고)</span><div class="v" id="i-buyer">0<small>원</small></div></div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar-title"><span>매출(원화) 구성</span><span id="i-bar-top">—</span></div>
+        <div class="bar" id="i-bar" aria-hidden="true"></div>
+        <div class="legend" id="i-legend"></div>
+      </div>
+
+      <div class="rows" id="i-rows"></div>
+
+      <div class="actions">
+        <button class="btn primary" type="button" id="i-copy">요약 복사</button>
+        <button class="btn ghost" type="button" id="i-csv">CSV 다운로드</button>
+        <button class="btn ghost" type="button" id="i-reset">예시값 초기화</button>
+      </div>
+      <p class="note">관세율·수입 부가세·플랫폼 수수료·FBA 요금은 국가·품목(HS 코드)·시점마다 다릅니다. 실제 요율표로 교차 확인하세요.</p>
+    </div>
+  </section>
+
+  <footer class="foot ed-foot" id="ed-footer">
+    <div class="ed-foot-head">
+      <div class="ed-foot-brand">
+        <img class="ed-mark" src="favicon.png" alt="" width="30" height="30" loading="lazy" decoding="async">
+        <div><b>ExportDeck</b><span class="ed-dot"> · </span>수출 셀러를 위한 실무 계산 도구</div>
+      </div>
+      <nav class="ed-links" id="ed-links" data-status="draft-pending" aria-label="ExportDeck 링크">
+        <a class="ed-link ed-primary" role="link" data-link="gumroad" data-href="https://exportdeck.gumroad.com/l/export-seller-toolkit" data-status="draft-pending" aria-disabled="true">수출 셀러 툴킷 · Gumroad<span class="ed-pill">준비 중</span></a>
+        <a class="ed-link" role="link" data-link="kmong" data-href="https://kmong.com/@엑스포트덱" data-status="draft-pending" aria-disabled="true">Kmong · @엑스포트덱<span class="ed-pill">준비 중</span></a>
+      </nav>
+    </div>
+    <p class="ed-notice">샘플 계산 도구 · 실제 요율/관세/환율은 공식 안내로 확인 · 법률/세무/관세 자문 아님</p>
+    <p class="ed-fine"><b>수출마진 계산기</b> · 외부 연결 없이 이 파일 하나로 동작합니다. 입력값은 저장·전송되지 않으며, 결과는 참고용 추정치입니다. 모든 예시 수치는 가상 Sample입니다.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var num = function(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+
+  var fmt0 = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
+  var fmt2 = function(n){ return (Math.round(n*100)/100).toLocaleString('ko-KR', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  var pct1 = function(n){ return (Math.round(n*10)/10).toFixed(1) + '%'; };
+  var won = function(n){ return fmt0(n) + '원'; };
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ toast('클립보드에 복사했습니다'); }, function(){ fallbackCopy(text); });
+    } else { fallbackCopy(text); }
+  }
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy'); document.body.removeChild(ta);
+      toast(ok ? '클립보드에 복사했습니다' : '복사에 실패했습니다 — 직접 선택해 복사해 주세요');
+    } catch(e){ toast('복사에 실패했습니다'); }
+  }
+  function downloadCSV(filename, rows){
+    var csv = rows.map(function(r){
+      return r.map(function(cell){
+        var s = String(cell);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+      }).join(',');
+    }).join('\r\n');
+    try {
+      var blob = new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8;'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+      toast(filename + ' 저장을 시작했습니다');
+    } catch(e){ toast('CSV 저장에 실패했습니다'); }
+  }
+
+  /* ---------------- tabs ---------------- */
+  function selectTab(which){
+    var dom = which === 'dom';
+    $('tab-dom').setAttribute('aria-selected', dom ? 'true' : 'false');
+    $('tab-int').setAttribute('aria-selected', dom ? 'false' : 'true');
+    $('panel-dom').classList.toggle('active', dom);
+    $('panel-int').classList.toggle('active', !dom);
+  }
+  $('tab-dom').addEventListener('click', function(){ selectTab('dom'); });
+  $('tab-int').addEventListener('click', function(){ selectTab('int'); });
+
+  /* ---------------- domestic ---------------- */
+  var DOM_DEFAULTS = { 'd-price':'19900','d-vat':'10','d-cost':'6200','d-pack':'450','d-ship':'3000','d-fee':'10.8','d-pg':'0','d-ad':'2500','d-ret':'3','d-retloss':'2500','d-target':'15' };
+  var domModel = null;
+
+  var COLORS = { cost:'#0F766E', pack:'#38BDF8', ship:'#A78BFA', fee:'#F59E0B', pg:'#FBBF24', ad:'#F97316', ret:'#F87171', profit:'#22C55E', loss:'#EF4444' };
+
+  function calcDom(){
+    var price = num('d-price'), vat = num('d-vat')/100;
+    var cost = num('d-cost'), pack = num('d-pack'), ship = num('d-ship');
+    var fee = num('d-fee')/100, pg = num('d-pg')/100, ad = num('d-ad');
+    var ret = num('d-ret')/100, retloss = num('d-retloss'), target = num('d-target')/100;
+
+    var exVat = price / (1 + vat);
+    var feeAmt = price * fee;
+    var pgAmt = price * pg;
+    var retAmt = ret * retloss;
+    var totalCost = feeAmt + pgAmt + ad + cost + pack + ship + retAmt;
+    var net = exVat - totalCost;
+    var margin = exVat > 0 ? net / exVat : 0;
+    var denomBep = 1/(1+vat) - fee - pg;
+    var bep = denomBep > 0 ? (cost+pack+ship+ad+retAmt)/denomBep : 0;
+    var denomTarget = (1-target)/(1+vat) - fee - pg;
+    var targetPrice = denomTarget > 0 ? (cost+pack+ship+ad+retAmt)/denomTarget : 0;
+    var cm = exVat - feeAmt - pgAmt - cost - pack - ship - retAmt;
+    var bepRoas = cm > 0 ? exVat / cm : 0;
+    var roas = ad > 0 ? exVat / ad : 0;
+
+    domModel = { price:price, vat:vat, cost:cost, pack:pack, ship:ship, fee:fee, pg:pg, ad:ad, ret:ret, retloss:retloss, target:target,
+      exVat:exVat, feeAmt:feeAmt, pgAmt:pgAmt, retAmt:retAmt, totalCost:totalCost, net:net, margin:margin,
+      bep:bep, targetPrice:targetPrice, cm:cm, bepRoas:bepRoas, roas:roas };
+
+    $('d-net').innerHTML = (net < 0 ? '<span class="sign">−</span>' : '') + fmt0(Math.abs(net)) + '<span class="u">원</span>';
+    $('d-net').className = 'big ' + (net < 0 ? 'neg' : 'pos');
+    $('d-net-sub').textContent = '건당 순이익 · 순마진율 ' + pct1(margin*100) + ' · 판매가(VAT 제외) ' + won(exVat);
+
+    $('d-margin').textContent = pct1(margin*100);
+    $('d-beproas').innerHTML = (bepRoas>0 ? fmt2(bepRoas) : '—') + '<small>배</small>';
+    $('d-roas').innerHTML = (roas>0 ? fmt2(roas) : '—') + '<small>배</small>';
+    $('d-bepprice').innerHTML = fmt0(bep) + '<small>원</small>';
+    $('d-targetprice').innerHTML = (targetPrice>0 ? fmt0(targetPrice) : '—') + '<small>원</small>';
+    $('d-cm').innerHTML = fmt0(cm) + '<small>원</small>';
+
+    var badge = $('d-badge');
+    if (net <= 0) { badge.textContent = '적자 — 판매가·비용 재점검'; badge.className = 'badge bad'; }
+    else if (margin < target) { badge.textContent = '흑자지만 목표 마진 미달'; badge.className = 'badge warn'; }
+    else { badge.textContent = '목표 마진 달성'; badge.className = 'badge ok'; }
+
+    // bar segments relative to exVat
+    var segs = [
+      ['원가', cost, COLORS.cost], ['포장', pack, COLORS.pack], ['배송', ship, COLORS.ship],
+      ['플랫폼 수수료', feeAmt, COLORS.fee], ['결제 수수료', pgAmt, COLORS.pg], ['광고비', ad, COLORS.ad], ['반품 손실', retAmt, COLORS.ret]
+    ];
+    if (net > 0) segs.push(['순이익', net, COLORS.profit]); else if (net < 0) segs.push(['적자', Math.abs(net), COLORS.loss]);
+    var sum = segs.reduce(function(a,s){ return a + Math.max(0,s[1]); }, 0) || 1;
+    var bar = $('d-bar'); bar.innerHTML = '';
+    var legend = $('d-legend'); legend.innerHTML = '';
+    segs.forEach(function(s){
+      if (s[1] <= 0) return;
+      var w = Math.max(0, s[1]) / sum * 100;
+      var el = document.createElement('span'); el.style.width = w.toFixed(2) + '%'; el.style.background = s[2]; el.title = s[0]; bar.appendChild(el);
+      var li = document.createElement('span'); li.innerHTML = '<i style="background:' + s[2] + '"></i>' + s[0] + ' ' + Math.round(w) + '%'; legend.appendChild(li);
+    });
+    $('d-bar-top').textContent = won(exVat) + ' = 100%';
+
+    var rows = [
+      ['판매가 (VAT 제외)', won(exVat)],
+      ['플랫폼 수수료 (' + pct1(fee*100) + ')', '− ' + won(feeAmt)],
+      ['결제·정산 수수료 (' + pct1(pg*100) + ')', '− ' + won(pgAmt)],
+      ['제품 원가', '− ' + won(cost)],
+      ['포장·부자재비', '− ' + won(pack)],
+      ['배송비 (셀러 부담)', '− ' + won(ship)],
+      ['광고비 (건당)', '− ' + won(ad)],
+      ['반품·불량 손실 (' + pct1(ret*100) + ' × ' + won(retloss) + ')', '− ' + won(retAmt)],
+      ['총비용', won(totalCost)]
+    ];
+    var box = $('d-rows'); box.innerHTML = '';
+    rows.forEach(function(r){
+      var d = document.createElement('div'); d.className = 'row';
+      d.innerHTML = '<span class="l">' + r[0] + '</span><span class="r">' + r[1] + '</span>'; box.appendChild(d);
+    });
+    var dNet = document.createElement('div'); dNet.className = 'row strong';
+    dNet.innerHTML = '<span class="l">건당 순이익</span><span class="r">' + (net<0?'− ':'') + won(Math.abs(net)) + '</span>'; box.appendChild(dNet);
+  }
+
+  function domSummary(){
+    var m = domModel; if (!m) return '';
+    return [
+      '[국내 이커머스 마진 계산 결과]',
+      '· 판매가(VAT 포함): ' + won(m.price) + ' / VAT 제외: ' + won(m.exVat),
+      '· 제품 원가: ' + won(m.cost) + ' / 포장: ' + won(m.pack) + ' / 배송(셀러): ' + won(m.ship),
+      '· 수수료: 플랫폼 ' + pct1(m.fee*100) + '(' + won(m.feeAmt) + ') / 결제 ' + pct1(m.pg*100) + '(' + won(m.pgAmt) + ')',
+      '· 광고비(건당): ' + won(m.ad) + ' / 반품률: ' + pct1(m.ret*100) + ' (손실 ' + won(m.retAmt) + ')',
+      '· 총비용: ' + won(m.totalCost),
+      '· 건당 순이익: ' + (m.net<0?'− ':'') + won(Math.abs(m.net)) + ' / 순마진율: ' + pct1(m.margin*100),
+      '· BEP 판매가(VAT 포함): ' + won(m.bep) + ' / 목표마진(' + pct1(m.target*100) + ') 권장 판매가: ' + won(m.targetPrice),
+      '· BEP ROAS: ' + fmt2(m.bepRoas) + '배 / 현재 ROAS: ' + (m.roas>0 ? fmt2(m.roas) : '—') + '배 / 광고 전 공헌이익: ' + won(m.cm)
+    ].join('\n');
+  }
+  function domCSVRows(){
+    var m = domModel; if (!m) return [];
+    return [
+      ['항목','값','단위'],
+      ['판매가(VAT 포함)', Math.round(m.price), '원'],
+      ['판매가(VAT 제외)', Math.round(m.exVat), '원'],
+      ['부가세율', (m.vat*100).toFixed(1), '%'],
+      ['플랫폼 수수료', Math.round(m.feeAmt), '원'],
+      ['결제·정산 수수료', Math.round(m.pgAmt), '원'],
+      ['제품 원가', Math.round(m.cost), '원'],
+      ['포장·부자재비', Math.round(m.pack), '원'],
+      ['배송비(셀러 부담)', Math.round(m.ship), '원'],
+      ['광고비(건당)', Math.round(m.ad), '원'],
+      ['반품·불량 손실', Math.round(m.retAmt), '원'],
+      ['총비용', Math.round(m.totalCost), '원'],
+      ['순이익(건당)', Math.round(m.net), '원'],
+      ['순마진율', (m.margin*100).toFixed(1), '%'],
+      ['BEP 판매가(VAT 포함)', Math.round(m.bep), '원'],
+      ['목표마진 권장 판매가', Math.round(m.targetPrice), '원'],
+      ['BEP ROAS', fmt2(m.bepRoas), '배'],
+      ['현재 ROAS', m.roas>0 ? fmt2(m.roas) : '', '배'],
+      ['광고 전 공헌이익', Math.round(m.cm), '원']
+    ];
+  }
+
+  /* ---------------- international ---------------- */
+  var INT_DEFAULTS = { 'i-price':'24.99','i-fx':'1380','i-cost':'6200','i-intl':'3800','i-fba':'4.20','i-fee':'15','i-ads':'10','i-duty':'8','i-vat':'10','i-vatr':'0','i-ret':'5','i-retfee':'3.50','i-target':'15' };
+  var intMode = 'FOB';
+  var intModel = null;
+
+  function calcInt(){
+    var price = num('i-price'), fx = num('i-fx'), cost = num('i-cost'), intl = num('i-intl');
+    var fba = num('i-fba'), fee = num('i-fee')/100, ads = num('i-ads')/100;
+    var duty = num('i-duty')/100, vat = num('i-vat')/100, vatR = num('i-vatr')/100;
+    var ret = num('i-ret')/100, retFeeUsd = num('i-retfee'), target = num('i-target')/100;
+
+    var ddp = intMode === 'DDP';
+    var revenue = price * fx;
+    var feeAmt = price * fee * fx;
+    var adAmt = price * ads * fx;
+    var fbaAmt = fba * fx;
+    var intlAmt = ddp ? intl : 0;                 // FOB: buyer pays freight
+    var dutyAmt = ddp ? (cost + intl) * duty : 0; // FOB: buyer pays duty
+    var importVat = ddp ? ((cost + intl) + (cost + intl) * duty) * vat * vatR : 0; // FOB: buyer's import VAT
+    var returnLoss = ret * (retFeeUsd * fx + (ddp ? intl : 0));
+    var totalCost = feeAmt + adAmt + fbaAmt + intlAmt + cost + dutyAmt + importVat + returnLoss;
+    var net = revenue - totalCost;
+    var margin = revenue > 0 ? net / revenue : 0;
+    var fixed = cost + fbaAmt + intlAmt + dutyAmt + importVat + returnLoss;
+    var denomBep = fx * (1 - fee - ads);
+    var bepUsd = denomBep > 0 ? fixed / denomBep : 0;
+    var denomTarget = fx * (1 - fee - ads - target);
+    var targetUsd = denomTarget > 0 ? fixed / denomTarget : 0;
+
+    var buyer = ddp ? 0 : (intl + (cost + intl) * duty + ((cost + intl) + (cost + intl) * duty) * vat);
+
+    intModel = { mode:intMode, price:price, fx:fx, cost:cost, intl:intl, fba:fba, fee:fee, ads:ads, duty:duty, vat:vat, vatR:vatR,
+      ret:ret, retFeeUsd:retFeeUsd, target:target, revenue:revenue, feeAmt:feeAmt, adAmt:adAmt, fbaAmt:fbaAmt, intlAmt:intlAmt,
+      dutyAmt:dutyAmt, importVat:importVat, returnLoss:returnLoss, totalCost:totalCost, net:net, margin:margin,
+      bepUsd:bepUsd, targetUsd:targetUsd, buyer:buyer };
+
+    $('i-net').innerHTML = (net < 0 ? '<span class="sign">−</span>' : '') + fmt0(Math.abs(net)) + '<span class="u">원</span>';
+    $('i-net').className = 'big ' + (net < 0 ? 'neg' : 'pos');
+    $('i-net-sub').textContent = intMode + ' 기준 건당 순이익 · 순마진율 ' + pct1(margin*100) + ' · 매출 ' + won(revenue);
+
+    $('i-margin').textContent = pct1(margin*100);
+    $('i-netusd').textContent = (fx > 0 ? (net / fx) : 0).toLocaleString('en-US', {style:'currency', currency:'USD'});
+    $('i-bepusd').textContent = (bepUsd > 0 ? bepUsd : 0).toLocaleString('en-US', {style:'currency', currency:'USD'});
+    $('i-targetusd').textContent = (targetUsd > 0 ? targetUsd : 0).toLocaleString('en-US', {style:'currency', currency:'USD'});
+    $('i-cost-total').innerHTML = fmt0(totalCost) + '<small>원</small>';
+    $('i-buyer').innerHTML = fmt0(buyer) + '<small>원</small>';
+
+    var badge = $('i-badge');
+    if (net <= 0) { badge.textContent = '적자 — 판매가·비용 재점검'; badge.className = 'badge bad'; }
+    else if (margin < target) { badge.textContent = '흑자지만 목표 마진 미달'; badge.className = 'badge warn'; }
+    else { badge.textContent = '목표 마진 달성'; badge.className = 'badge ok'; }
+
+    var segs = [
+      ['플랫폼 수수료', feeAmt, COLORS.fee], ['광고비', adAmt, COLORS.ad], ['FBA/풀필먼트', fbaAmt, COLORS.pack],
+      ['국제 배송비', intlAmt, COLORS.ship], ['제품 원가', cost, COLORS.cost], ['관세', dutyAmt, COLORS.ret],
+      ['수입 부가세', importVat, COLORS.pg], ['반품 손실', returnLoss, '#FB7185']
+    ];
+    if (net > 0) segs.push(['순이익', net, COLORS.profit]); else if (net < 0) segs.push(['적자', Math.abs(net), COLORS.loss]);
+    var sum = segs.reduce(function(a,s){ return a + Math.max(0,s[1]); }, 0) || 1;
+    var bar = $('i-bar'); bar.innerHTML = '';
+    var legend = $('i-legend'); legend.innerHTML = '';
+    segs.forEach(function(s){
+      if (s[1] <= 0) return;
+      var w = Math.max(0, s[1]) / sum * 100;
+      var el = document.createElement('span'); el.style.width = w.toFixed(2) + '%'; el.style.background = s[2]; el.title = s[0]; bar.appendChild(el);
+      var li = document.createElement('span'); li.innerHTML = '<i style="background:' + s[2] + '"></i>' + s[0] + ' ' + Math.round(w) + '%'; legend.appendChild(li);
+    });
+    $('i-bar-top').textContent = won(revenue) + ' = 100%';
+
+    var rows = [
+      ['매출 (판매가 × 환율)', won(revenue)],
+      ['플랫폼 수수료 (' + pct1(fee*100) + ')', '− ' + won(feeAmt)],
+      ['광고비 (' + pct1(ads*100) + ' of 매출)', '− ' + won(adAmt)],
+      ['풀필먼트(FBA) 비용', '− ' + won(fbaAmt)],
+      [ddp ? '국제 배송비' : '국제 배송비 (FOB · 바이어 부담)', ddp ? '− ' + won(intlAmt) : '제외'],
+      ['제품 원가', '− ' + won(cost)],
+      [ddp ? '관세 (' + pct1(duty*100) + ')' : '관세 (FOB · 바이어 부담)', ddp ? '− ' + won(dutyAmt) : '제외'],
+      [ddp ? '수입 부가세 반영분 (' + pct1(vatR*100) + ')' : '수입 부가세 (FOB · 바이어 부담)', ddp ? '− ' + won(importVat) : '제외'],
+      ['반품 손실 (' + pct1(ret*100) + ')', '− ' + won(returnLoss)],
+      ['총비용', won(totalCost)]
+    ];
+    var box = $('i-rows'); box.innerHTML = '';
+    rows.forEach(function(r){
+      var d = document.createElement('div'); d.className = 'row';
+      d.innerHTML = '<span class="l">' + r[0] + '</span><span class="r">' + r[1] + '</span>'; box.appendChild(d);
+    });
+    var dNet = document.createElement('div'); dNet.className = 'row strong';
+    dNet.innerHTML = '<span class="l">건당 순이익 (' + intMode + ')</span><span class="r">' + (net<0?'− ':'') + won(Math.abs(net)) + '</span>'; box.appendChild(dNet);
+
+    $('i-assump').innerHTML = '<b>현재 조건: ' + intMode + '</b> · ' + (ddp
+      ? '셀러가 국제 배송비·관세·수입 부가세(반영률 적용)까지 부담하는 조건으로 계산합니다.'
+      : '바이어가 국제 배송비·관세·수입 부가세를 부담하는 조건으로 계산합니다. 셀러 원가에서는 제외됩니다.');
+  }
+
+  function intSummary(){
+    var m = intModel; if (!m) return '';
+    return [
+      '[해외 수출 마진 계산 결과 · ' + m.mode + ']',
+      '· 판매가: $' + fmt2(m.price) + ' × 환율 ' + fmt0(m.fx) + '원 = ' + won(m.revenue),
+      '· 제품 원가: ' + won(m.cost) + ' / 국제배송비: ' + (m.mode==='DDP' ? won(m.intlAmt) : '바이어 부담') + ' / FBA: ' + won(m.fbaAmt),
+      '· 플랫폼 수수료: ' + pct1(m.fee*100) + '(' + won(m.feeAmt) + ') / 광고비: ' + pct1(m.ads*100) + '(' + won(m.adAmt) + ')',
+      '· 관세: ' + (m.mode==='DDP' ? won(m.dutyAmt) : '바이어 부담') + ' / 수입부가세 반영분: ' + (m.mode==='DDP' ? won(m.importVat) : '바이어 부담'),
+      '· 반품 손실: ' + won(m.returnLoss),
+      '· 총비용: ' + won(m.totalCost),
+      '· 건당 순이익: ' + (m.net<0?'− ':'') + won(Math.abs(m.net)) + ' (' + (m.net/m.fx).toLocaleString('en-US',{style:'currency',currency:'USD'}) + ') / 순마진율: ' + pct1(m.margin*100),
+      '· BEP 판매가: ' + m.bepUsd.toLocaleString('en-US',{style:'currency',currency:'USD'}) + ' / 목표마진(' + pct1(m.target*100) + ') 판매가: ' + m.targetUsd.toLocaleString('en-US',{style:'currency',currency:'USD'})
+    ].join('\n');
+  }
+  function intCSVRows(){
+    var m = intModel; if (!m) return [];
+    return [
+      ['항목','값','단위'],
+      ['무역조건', m.mode, ''],
+      ['판매가', fmt2(m.price), 'USD'],
+      ['환율', Math.round(m.fx), '원/USD'],
+      ['매출(원화)', Math.round(m.revenue), '원'],
+      ['플랫폼 수수료', Math.round(m.feeAmt), '원'],
+      ['광고비', Math.round(m.adAmt), '원'],
+      ['풀필먼트(FBA)', Math.round(m.fbaAmt), '원'],
+      ['국제 배송비(셀러 부담분)', Math.round(m.intlAmt), '원'],
+      ['제품 원가', Math.round(m.cost), '원'],
+      ['관세(셀러 부담분)', Math.round(m.dutyAmt), '원'],
+      ['수입 부가세 반영분', Math.round(m.importVat), '원'],
+      ['반품 손실', Math.round(m.returnLoss), '원'],
+      ['총비용', Math.round(m.totalCost), '원'],
+      ['순이익(건당, 원)', Math.round(m.net), '원'],
+      ['순이익(건당, USD)', fmt2(m.net / (m.fx || 1)), 'USD'],
+      ['순마진율', (m.margin*100).toFixed(1), '%'],
+      ['BEP 판매가', fmt2(m.bepUsd), 'USD'],
+      ['목표마진 판매가', fmt2(m.targetUsd), 'USD'],
+      ['바이어 부담분(참고)', Math.round(m.buyer), '원']
+    ];
+  }
+
+  /* ---------------- wiring ---------------- */
+  Object.keys(DOM_DEFAULTS).forEach(function(id){
+    var el = $(id); if (!el) return;
+    el.addEventListener('input', calcDom);
+  });
+  Object.keys(INT_DEFAULTS).forEach(function(id){
+    var el = $(id); if (!el) return;
+    el.addEventListener('input', calcInt);
+  });
+
+  $('i-fob').addEventListener('click', function(){
+    intMode = 'FOB'; $('i-fob').setAttribute('aria-pressed','true'); $('i-ddp').setAttribute('aria-pressed','false'); calcInt();
+  });
+  $('i-ddp').addEventListener('click', function(){
+    intMode = 'DDP'; $('i-ddp').setAttribute('aria-pressed','true'); $('i-fob').setAttribute('aria-pressed','false'); calcInt();
+  });
+
+  $('d-copy').addEventListener('click', function(){ copyText(domSummary()); });
+  $('i-copy').addEventListener('click', function(){ copyText(intSummary()); });
+  $('d-csv').addEventListener('click', function(){ downloadCSV('국내_이커머스_마진_계산결과.csv', domCSVRows()); });
+  $('i-csv').addEventListener('click', function(){ downloadCSV('해외수출_마진_계산결과_' + intMode + '.csv', intCSVRows()); });
+
+  $('d-reset').addEventListener('click', function(){
+    Object.keys(DOM_DEFAULTS).forEach(function(id){ $(id).value = DOM_DEFAULTS[id]; });
+    calcDom(); toast('국내 이커머스 예시값으로 초기화했습니다');
+  });
+  $('i-reset').addEventListener('click', function(){
+    Object.keys(INT_DEFAULTS).forEach(function(id){ $(id).value = INT_DEFAULTS[id]; });
+    intMode = 'FOB'; $('i-fob').setAttribute('aria-pressed','true'); $('i-ddp').setAttribute('aria-pressed','false');
+    calcInt(); toast('해외 수출 예시값으로 초기화했습니다');
+  });
+
+  calcDom();
+  calcInt();
+})();
+</script>
+
+<script>
+/* ===== ExportDeck 외부 링크 스위치 (배포 후 대표 승인 시 show: true 로 변경) =====
+   show:false  -> 버튼이 "준비 중" 표시 + data-status="draft-pending" (클릭 불가)
+   show:true   -> urls 의 주소로 href 가 붙고 data-status="live" 로 전환 */
+var EXPORTDECK_LINKS = {
+  show: false,
+  urls: {
+    gumroad: 'https://exportdeck.gumroad.com/l/export-seller-toolkit',
+    'gumroad-store': 'https://exportdeck.gumroad.com',
+    kmong: 'https://kmong.com/@엑스포트덱'
+  }
+};
+(function(){
+  var box = document.getElementById('ed-links');
+  if (!box) return;
+  var on = EXPORTDECK_LINKS.show === true;
+  var links = box.querySelectorAll('a.ed-link[data-link]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    var key = a.getAttribute('data-link') || '';
+    var url = (EXPORTDECK_LINKS.urls && EXPORTDECK_LINKS.urls[key]) || a.getAttribute('data-href') || '';
+    if (on && url) {
+      a.setAttribute('href', url);
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer');
+      a.removeAttribute('aria-disabled');
+      a.setAttribute('data-status', 'live');
+    } else {
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+      a.setAttribute('data-status', 'draft-pending');
+    }
+    var pill = a.querySelector('.ed-pill');
+    if (pill) pill.style.display = on ? 'none' : '';
+  }
+  box.setAttribute('data-status', on ? 'live' : 'draft-pending');
+})();
+</script>
+</body>
+</html>

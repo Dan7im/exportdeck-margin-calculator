@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dan7im.github.io/exportdeck-margin-calculator/sitemap.xml
